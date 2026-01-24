@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HoverRace (Top-Down) — High-Speed Hovercraft Racing</title>
+  <meta name="description" content="HoverRace (Top-Down) is a fast, skill-based hovercraft racer with drifting, time trials, and optional online leaderboards." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="HoverRace (Top-Down)" />
+  <meta property="og:description" content="High-speed top-down hovercraft racing with drifting, time trials, and optional leaderboards." />
+  <meta property="og:type" content="website" />
+  <!-- Replace with your GitHub Pages URL -->
+  <meta property="og:url" content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/" />
+  <!-- Optional: add social preview image -->
+  <meta property="og:image" content="assets/og-image.png" />
+
+  <style>
+    :root{
+      --bg:#0b0f1a;
+      --panel:#0f172a;
+      --card:#101c38;
+      --text:#e6e8ee;
+      --muted:#a7b0c0;
+      --line:rgba(255,255,255,.10);
+      --accent:#7dd3fc;
+      --accent2:#a78bfa;
+      --ok:#86efac;
+      --warn:#fbbf24;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 700px at 20% 0%, rgba(167,139,250,.18), transparent 60%),
+                                       radial-gradient(1000px 600px at 90% 10%, rgba(125,211,252,.16), transparent 55%),
+                                       var(--bg);
+              color:var(--text);font-family:var(--font);line-height:1.5}
+    a{color:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:24px}
+    header{
+      position:sticky;top:0;z-index:10;
+      background:linear-gradient(to bottom, rgba(11,15,26,.92), rgba(11,15,26,.70));
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo{
+      width:40px;height:40px;border-radius:12px;
+      background:linear-gradient(135deg, rgba(125,211,252,.95), rgba(167,139,250,.95));
+      box-shadow:0 10px 30px rgba(125,211,252,.18);
+      display:grid;place-items:center;font-weight:900;color:#081026;
+    }
+    .brand b{letter-spacing:.2px}
+    .links{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+    .links a{
+      text-decoration:none;color:var(--muted);font-weight:600;
+      padding:10px 12px;border-radius:12px;border:1px solid transparent
+    }
+    .links a:hover{color:var(--text);border-color:var(--line);background:rgba(255,255,255,.03)}
+    .hero{
+      padding:56px 0 22px;
+      display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border:1px solid var(--line);border-radius:999px;
+      background:rgba(255,255,255,.03);color:var(--muted);font-weight:600;
+      width:max-content
+    }
+    .dot{width:10px;height:10px;border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+    h1{font-size:46px;line-height:1.06;margin:14px 0 12px;letter-spacing:-.6px}
+    .sub{color:var(--muted);font-size:18px;margin:0 0 18px}
+    .ctaRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .btn{
+      text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 16px;border-radius:14px;border:1px solid var(--line);
+      background:rgba(255,255,255,.04);font-weight:800;letter-spacing:.2px
+    }
+    .btn.primary{
+      border-color:rgba(125,211,252,.45);
+      background:linear-gradient(135deg, rgba(125,211,252,.22), rgba(167,139,250,.18));
+      box-shadow:0 18px 55px rgba(125,211,252,.12);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .panel{
+      background:linear-gradient(180deg, rgba(16,28,56,.75), rgba(15,23,42,.55));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .panelInner{padding:18px}
+    .kv{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px
+    }
+    .stat{
+      padding:12px;border-radius:16px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03)
+    }
+    .stat .k{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.9px}
+    .stat .v{font-size:16px;font-weight:900;margin-top:6px}
+    main{padding:22px 0 56px}
+    section{margin-top:18px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{
+      padding:16px;border-radius:18px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03)
+    }
+    .card h3{margin:6px 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .icon{
+      width:34px;height:34px;border-radius:12px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(125,211,252,.22), rgba(167,139,250,.16));
+      border:1px solid rgba(255,255,255,.10)
+    }
+    .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .shot{
+      aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);
+      background:linear-gradient(135deg, rgba(125,211,252,.12), rgba(167,139,250,.10));
+      overflow:hidden;position:relative
+    }
+    .shot img{width:100%;height:100%;object-fit:cover;display:block}
+    .shot .label{
+      position:absolute;left:12px;bottom:12px;
+      padding:8px 10px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(11,15,26,.6);backdrop-filter: blur(8px);
+      font-weight:800;font-size:12px;color:var(--text)
+    }
+    .faq{display:grid;gap:10px}
+    details{
+      border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);
+      padding:12px 14px
+    }
+    summary{cursor:pointer;font-weight:900}
+    details p{color:var(--muted);margin:10px 0 0}
+    footer{
+      border-top:1px solid var(--line);
+      padding:22px 0;color:var(--muted)
+    }
+    .footRow{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+    .mini{font-size:13px}
+    .pill{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03)
+    }
+    .good{color:var(--ok);font-weight:900}
+    .warn{color:var(--warn);font-weight:900}
+
+    @media (max-width: 940px){
+      .hero{grid-template-columns:1fr; padding-top:38px}
+      h1{font-size:38px}
+      .grid3{grid-template-columns:1fr}
+      .shots{grid-template-columns:1fr}
+      .kv{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 520px){
+      .kv{grid-template-columns:1fr}
+      .links{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Home">
+        <div class="logo">HR</div>
+        <div>
+          <b>HoverRace (Top-Down)</b><br/>
+          <span style="color:var(--muted);font-size:12px;font-weight:700">Fast. Drifty. Skill-based.</span>
+        </div>
+      </a>
+
+      <nav class="links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#how-to-play">How to Play</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="badge"><span class="dot"></span> Top-down hovercraft racing with satisfying drift control</div>
+        <h1>Race fast. Drift smarter. Chase the perfect line.</h1>
+        <p class="sub">
+          <b>HoverRace (Top-Down)</b> is a modern top-down take on classic hovercraft racing.
+          Tight controls, rewarding cornering, and optional online leaderboards for bragging rights.
+        </p>
+
+        <div class="ctaRow">
+          <!-- Replace with your actual game URL (GitHub Pages, itch.io, Play Store, etc.) -->
+          <a class="btn primary" href="https://YOUR_GAME_URL_HERE" target="_blank" rel="noopener">Play / Download</a>
+          <!-- Replace with your repo URL -->
+          <a class="btn" href="https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="#features">See Features</a>
+        </div>
+
+        <div class="kv">
+          <div class="stat">
+            <div class="k">Mode</div>
+            <div class="v">Time Trial + Racing</div>
+          </div>
+          <div class="stat">
+            <div class="k">Focus</div>
+            <div class="v">Drift / Momentum</div>
+          </div>
+          <div class="stat">
+            <div class="k">Tracks</div>
+            <div class="v">Multiple layouts</div>
+          </div>
+          <div class="stat">
+            <div class="k">Online</div>
+            <div class="v">Optional leaderboards</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Game highlight panel">
+        <div class="panelInner">
+          <div class="pill">
+            <span class="good">●</span>
+            <span><b>Skill-based handling</b> — angle control matters</span>
+          </div>
+          <div style="height:10px"></div>
+          <div class="pill">
+            <span class="warn">●</span>
+            <span><b>Fast laps</b> — smooth lines beat brute force</span>
+          </div>
+
+          <div style="height:16px"></div>
+
+          <!-- Optional: embed a short gameplay video -->
+          <div class="shot" style="aspect-ratio: 16/10;">
+            <!-- Replace with your trailer thumbnail or just leave the gradient -->
+            <!-- <img src="assets/trailer-thumb.jpg" alt="HoverRace gameplay trailer thumbnail"> -->
+            <div class="label">Trailer / Gameplay Preview</div>
+          </div>
+
+          <p style="margin:14px 0 0;color:var(--muted);font-size:14px">
+            Tip: Add screenshots to <code>assets/</code> and update the sections below.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <main>
+      <section id="features">
+        <div class="panel">
+          <div class="panelInner">
+            <h2 style="margin:0 0 10px">Features</h2>
+            <div class="grid3">
+              <div class="card">
+                <div class="icon">🛸</div>
+                <h3>Hovercraft Drift Physics</h3>
+                <p>Momentum-based turning with satisfying slides—angle control pays off.</p>
+              </div>
+              <div class="card">
+                <div class="icon">⏱️</div>
+                <h3>Time Trials</h3>
+                <p>Chase your personal best and refine your racing line for perfect laps.</p>
+              </div>
+              <div class="card">
+                <div class="icon">🏁</div>
+                <h3>Multiple Tracks</h3>
+                <p>Different layouts that reward clean cornering and speed management.</p>
+              </div>
+              <div class="card">
+                <div class="icon">🤖</div>
+                <h3>AI Racers</h3>
+                <p>Race against bots to practice, improve, and push your pace.</p>
+              </div>
+              <div class="card">
+                <div class="icon">🌐</div>
+                <h3>Optional Online Leaderboards</h3>
+                <p>Show off top times with a display name—online features can be disabled.</p>
+              </div>
+              <div class="card">
+                <div class="icon">⚙️</div>
+                <h3>Settings & Accessibility</h3>
+                <p>Adjust controls and gameplay feel so it matches your style.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenshots">
+        <div class="panel">
+          <div class="panelInner">
+            <h2 style="margin:0 0 10px">Screenshots</h2>
+            <p style="margin:0 0 14px;color:var(--muted)">
+              Drop images into <code>assets/</code> and update the <code>src</code> values.
+            </p>
+            <div class="shots">
+              <div class="shot">
+                <!-- Replace with a real screenshot -->
+                <!-- <img src="assets/screen-1.png" alt="Racing screenshot"> -->
+                <div class="label">Screenshot #1</div>
+              </div>
+              <div class="shot">
+                <!-- <img src="assets/screen-2.png" alt="Time trial screenshot"> -->
+                <div class="label">Screenshot #2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-to-play">
+        <div class="panel">
+          <div class="panelInner">
+            <h2 style="margin:0 0 10px">How to Play</h2>
+            <div class="grid3">
+              <div class="card">
+                <div class="icon">🎮</div>
+                <h3>Controls</h3>
+                <p>
+                  <b>Steer</b> to set your angle, then <b>throttle</b> to carry momentum.
+                  Learn when to commit to a slide vs. tighten your line.
+                </p>
+              </div>
+              <div class="card">
+                <div class="icon">🧠</div>
+                <h3>Cornering</h3>
+                <p>
+                  Enter wide, rotate early, and exit clean. Smooth inputs beat panic corrections.
+                </p>
+              </div>
+              <div class="card">
+                <div class="icon">📈</div>
+                <h3>Get Faster</h3>
+                <p>
+                  Focus on consistency first. Then push speed—your best laps come from clean lines.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="panel">
+          <div class="panelInner">
+            <h2 style="margin:0 0 10px">FAQ</h2>
+            <div class="faq">
+              <details>
+                <summary>Is this the original HoverRace?</summary>
+                <p>
+                  This is a top-down version inspired by classic hover racing gameplay. It’s an original fan-made project and not affiliated with any original IP owners.
+                </p>
+              </details>
+              <details>
+                <summary>Do I need an account to play?</summary>
+                <p>
+                  No. If you enable online leaderboards, you may choose a display name for posting times.
+                </p>
+              </details>
+              <details>
+                <summary>What data do you collect?</summary>
+                <p>
+                  See the <a href="privacy.html">Privacy Policy</a>. In general: offline play collects nothing personal; online features may store a display name and race times.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap" style="padding:0">
+        <div class="footRow">
+          <div class="mini">
+            © <span id="y"></span> HoverRace (Top-Down). All rights reserved by their respective owners.
+          </div>
+          <div class="mini">
+            <a href="privacy.html" style="color:var(--text);font-weight:800;text-decoration:none">Privacy Policy</a>
+            <span style="opacity:.5"> • </span>
+            <!-- Replace with your contact email -->
+            <span>Contact: <b>[YOUR_EMAIL_HERE]</b></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Smooth scroll for same-page anchors
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href');
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.pushState(null, '', id);
+    });
+  </script>
+</body>
+</html>
